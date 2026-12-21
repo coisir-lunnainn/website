@@ -1,28 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Image } from "astro:assets";
+import { Image, PortableText } from "emdash/ui";
 import Title from "../components/Title.astro";
 import Prose from "../components/Prose.astro";
 
-import { getEntry, render } from "astro:content";
-import { getCollection } from "astro:content";
+import { getEmDashEntry } from "emdash";
+import type { PageData } from "../content";
 
-const entry = await getEntry("pages", Astro.params.page);
-const { Content } = await render(entry!);
-
-export async function getStaticPaths() {
-  const pages = await getCollection("pages");
-  return pages.map((page) => ({
-    params: { page: page.id }
-  }));
-}
+const { entry, error } = await getEmDashEntry<"pages", PageData>("pages", Astro.params.page!);
+if (error) throw error;
+if (!entry) return Astro.rewrite("/404");
 ---
 
-<Layout title={entry?.data.title}>
+<Layout title={entry.data.title}>
   <main>
     <section class="grid items-end mx-4">
       <Image
-        src={entry?.data.banner}
+        image={entry.data.banner}
         alt="Members"
         width={1920}
         height={1080}
@@ -33,7 +27,7 @@ export async function getStaticPaths() {
       <div
         class="text-center sm:mb-4 mt-4 sm:mt-0 flex flex-col gap-1 sm:max-w-[70ch] sm:mx-auto bg-gray-100 rounded-md sm:row-start-1 col-start-1 p-4 md:p-6"
       >
-        <Title>{entry?.data.title}</Title>
+        <Title>{entry.data.title}</Title>
       </div>
     </section>
     <!-- <section class="grid items-end h-96">
@@ -53,7 +47,7 @@ export async function getStaticPaths() {
     </section> -->
     <section class="grid items-center mt-6 max-w-[70ch] mx-auto">
       <Prose>
-        <Content />
+        <PortableText value={entry.data.body} />
       </Prose>
     </section>
   </main>

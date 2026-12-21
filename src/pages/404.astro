@@ -2,10 +2,12 @@
 import Layout from "../layouts/Layout.astro";
 import Title from "../components/Title.astro";
 
-import { Image } from "astro:assets";
-import { getEntry } from "astro:content";
+import { Image } from "emdash/ui";
+import { getEmDashEntry } from "emdash";
+import type { SiteConfig } from "../content";
 
-const config = await getEntry("config", "site");
+Astro.response.status = 404;
+const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
 ---
 
 <Layout title="Events">
@@ -20,7 +22,7 @@ const config = await getEntry("config", "site");
 
     <section class="grid items-end mx-4">
       <Image
-        src={config?.data.main_image}
+        image={config?.data.main_image}
         alt="Members"
         width={1920}
         height={1080}

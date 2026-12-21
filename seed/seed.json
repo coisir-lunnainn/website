@@ -1,0 +1,1426 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "meta": {
+    "name": "Còisir Lunnainn",
+    "description": "The existing London Gaelic Choir website content"
+  },
+  "settings": {
+    "title": "Còisir Lunnainn",
+    "tagline": "Ceòl — Càirdeas — Cliù"
+  },
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "supports": [
+        "seo"
+      ],
+      "urlPattern": "/{slug}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "banner",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "order",
+          "label": "Menu order",
+          "type": "integer",
+          "defaultValue": 0
+        },
+        {
+          "slug": "menu_title",
+          "label": "Menu label",
+          "type": "string"
+        },
+        {
+          "slug": "visible",
+          "label": "Show in menu",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "slug": "group",
+          "label": "Menu group",
+          "type": "string"
+        },
+        {
+          "slug": "body",
+          "label": "Body",
+          "type": "portableText"
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "label": "Events",
+      "labelSingular": "Event",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "banner",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "date",
+          "label": "Date",
+          "type": "string"
+        },
+        {
+          "slug": "time",
+          "label": "Time",
+          "type": "string"
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string"
+        },
+        {
+          "slug": "tickets",
+          "label": "Tickets (description)",
+          "type": "string"
+        },
+        {
+          "slug": "tickets_link",
+          "label": "Tickets (link)",
+          "type": "url"
+        },
+        {
+          "slug": "visible",
+          "label": "Visible",
+          "type": "boolean",
+          "defaultValue": true
+        },
+        {
+          "slug": "maps",
+          "label": "Google Maps embed",
+          "type": "url"
+        },
+        {
+          "slug": "body",
+          "label": "Description",
+          "type": "portableText"
+        }
+      ]
+    },
+    {
+      "slug": "config",
+      "label": "Site Config",
+      "labelSingular": "Site Config",
+      "routable": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "main_image",
+          "label": "Main image",
+          "type": "image"
+        },
+        {
+          "slug": "logo",
+          "label": "Logo",
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "pages": [
+      {
+        "id": "pages-about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About the Choir",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/img_9172.webp",
+            "filename": "img_9172.webp"
+          },
+          "visible": false,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k0",
+                  "text": "Còisir Lunnainn was founded in 1891 and is proud to be the world's oldest Scottish Gaelic choir. We're a friendly non-auditioned choir, and we're always looking for new members!",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "We rehearse on Tuesdays at 7:30pm at Crown Court Church hall in Covent Garden, London.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "Our motto is \"Ceòl—Càirdeas—Cliù\", which loosely translates as 'Music—Friendship—Renown', and reflects our core principles of music and friendship, with an additional commitment to sharing our singing more widely.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "order": 2,
+          "menu_title": "About"
+        }
+      },
+      {
+        "id": "pages-history",
+        "slug": "history",
+        "status": "published",
+        "data": {
+          "title": "Our History",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/img_2810-copy.webp",
+            "filename": "img_2810-copy.webp"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k7",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "Pre History",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "Records show that an even earlier choir in fact preceded the London Gaelic Choir. This was the Celtic Choir of 100 voices which was formed in 1876 under the auspices of the Gaelic Society of London and which had as its patron, Lord McDuff.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kb",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka",
+                  "text": "The story behind the founding of this choir is in itself of interest. It came about following the publishing by the Society of a collection of Highland Melodies; these were taken from the collection of John Cameron MacPhee, a prominent member of the Society. He whistled the tunes, which were taken down and put to music for modern accompaniment by Herr Louis Honig, a professor of music at the London College of Music. James Cameron MacPhee then provided the English translations of the words. The purpose behind this was to provide non-Gaelic speakers with the discovery of the beautiful melodies of Gaelic Song. Although, due to costs, only 500 copies of the book were published, it did cause quite a stir at the time and it led directly to the founding of the Choir. In 1877 the Society staged the first ever Concerts in which Gaelic played a principle part and the Choir was prominent in these. What is not known is the length of time that the Choir was in existence.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kd",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc",
+                  "text": "By the 1880's there was a great resurgence in the Gaelic language and London was very much to the forefront of this. In addition to the Gaelic Society, which was probably then at the height of its powers, William Gillies, a brilliant teacher, had formed Gaelic Classes and these included a Gaelic music appreciation class. The Gaelic Society in 1889 staged the world's first ever all Gaelic Concert and this led to a strong movement for the formation of an all Gaelic Choir. It was in 1891 that this agitation was rewarded with the formation of Coisir Chiuil Ghaidhlig Lunnainn.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kf",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ke",
+                  "text": "Early Days",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kh",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "Member of the Gaelic Appreciation Class formed the Choir and as these classes were the direct ancestors of the present London Gaelic Classes, one can see just how strong the link between the Choir and classes had been right from the start.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kj",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ki",
+                  "text": "The first conductor of the choir was a Mr Campbell. After a short time he was succeeded by a Cornishman with a great love of Gaelic and its music, H. W. Rodda, who was a groom at Buckingham Palace. In time Archibald Tait, who was by profession a tailor and furrier, succeeded him. The conductor before the outbreak of the First World War was William Ross, who was the Precentor of the Gaelic Services at Crown Court Church.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kl",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "The Choir achieved considerable renown and popularity with some outstanding all Gaelic Concerts at some of London's leading concert halls. Reading through the concert programmes one cannot but be impressed with the sheer volume of songs that the Choir performed. One such programme reveals no less than 25 songs. It says much for the dedication of its members to have achieved such a repertoire.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kn",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "km",
+                  "text": "In 1901 The Gaelic Society had taken over the Gaelic Classes but by 1904 they decided, that as they had their hands full running a Gaelic Education Scheme in Scotland, to pass the running of the classes over to the Choir. The Choir looked after the classes up to 1914 by which time their tutor was Choir member and Secretary, Isabella Murray. In 1902 the Choir was affiliated to the Gaelic Society of London, although later, due to a misunderstanding the Choir withdrew from this.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kp",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "It must be said that not a lot of information is available on the members of this period. It is known that the Choirs in those far off days had an accompanist and that the first of these to be appointed by the Choir was W. MacGregor Stoddart, who as a Headmaster at St Stephen's School and also a direct descendant of Rob Roy.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kr",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kq",
+                  "text": "An important name in the Choir's history is Ranald MacInnes who not only served in the Choir for many years, but his wife, two daughters, son and grandson all sang with the Choir. One daughter Flora Craighead, was for a number of years Choir President and grandson is David Thornley, who now sings with the Lothian Choir.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kt",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ks",
+                  "text": "The only singer from these pre-war days whose name is familiar to me is Kenny MacRae, who sang as a soloist with the Choir just before the war. He was very young but was already regarded as one of Gaelic's finest singers and he was to become known as the Gaelic Caruso.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kv",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ku",
+                  "text": "The outbreak of war in 1914 saw the Choir having to close down with many of its members going into war service. The Gaelic Society (with whom happy relations had by now been re-established) organised a number of ceilidhs in the camps of Highland and Canadian troops. It is thought that members of the Choir took part in these and certainly Isabella Murray was on the concert committee.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kx",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kw",
+                  "text": "Re-Birth",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kz",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ky",
+                  "text": "In 1921 the Choir was reborn. The celebrated Gold Medallist, Miss Margrat Duncan, who was residing in London, was asked to accept the conductorship but due to business reasons was unable to accept. She did however serve on the music committee and sang with the Choir for several years. Mr Edwards, the Choir Master at Crown Court, then accepted the position and it was he who gave the Choir their initial training. Just how successful he was can be gleaned from the following report from the ObanTimes:-",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": "“On Sunday 2nd December 1922 the Choir was invited to take part in the service of the Scots Guards at the Guards' Chapel, Wellington Barracks”",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k13",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "The article then went on to describe how the gallant guards headed by a dozen pipers swung into view, past the front of Buckingham Palace followed by members of the London Gaelic Choir who fell in behind and made their way to the beautiful chapel (N.B. this was destroyed by a flying bomb in 1942)",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k15",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k14",
+                  "text": "“The members of the Choir occupied to overflowing the Choir stalls of the Chapel, and were of course, at home in the praise used, and their well trained and beautifully tuned voices in the Communion Paraphrase thirty five, and Psalm one hundred and three were especially effective.”",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k17",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k16",
+                  "text": "At a meeting in October 1922 it was stated that there was a membership of 70, an active membership of 40 and an average attendance of 28. The following year Kenny MacRae took on the Conductorship. He took his first Choir practice on 6th March 1923 and selected 25 members to approach the Highland Societies in London with an appeal for funds, so that the Choir would be able to afford to go to the Mod, which that year was being held in Inverness. The funds were forthcoming but in August Kenny MacRae decided the Choir was not yet ready and the money had to be returned to the donors. Kenny continued as a conductor until 1924 when he resigned in order to concentrate on his highly successful career as a concert and recording artiste. He was made Hon. Vice President of the Choir.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k19",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k18",
+                  "text": "The Choir's First Appearance at a National Mòd",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1a",
+                  "text": "His successor was J.S. MacIntyre, a pre World War One member of the Choir who had the honour of leading the Choir at their first National Mod appearance at Greenock in 1925. It should be added that Margrat Duncan conducted the ladies Choir. The Choir was evidently pleased with their performance as the following year saw them in Oban. At Oban they were awarded 3rd prize for language with marks of 94%. A quartet won first prize. Alex MacRae and Ian Clark won 2nd prizes. The Misses MacDonald and MacInnes tied for 3rd place and John M. MacPherson attained 3rd prize for playing the violin.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1c",
+                  "text": "The Mod of 1927 could again be counted as a success as the mixed choir, the ladies choir, the soloists and the violinist gained between them no less than 12 prizes. The following Mod was in Inverness and for the Choir the long journey was well worthwhile as one of its members, J.C.M. Campbell, surely one of the greatest Gaelic singers ever to draw breath, won the Mod Gold Medal, in addition to which, he also with his wife won the Duet Competition.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1e",
+                  "text": "1932 saw the Choir back at Fort William where Miss Kirsty Maclennan, who won a number of Mod Competitions, won the Oban & Lorne Medal. In 1934 at Oban, success came for choir member Mrs Lowe who won the first prize for singing in the “Song with Clarsach Accompaniment” competition.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1g",
+                  "text": "In 1935 the Choir sang on the soundtrack of the film “Eriskay”. A review of the film was held at Londonderry House on 30th April 1935. Soloists from the Choir were Miss Molly Wilson and Alex MacRae. Also taking part was a young pianist from the Isle of Lewis, Duncan M. Morison and the tenor, Sidney MacEwen, both on the threshold of famous careers. During the period of their time in London both appeared with the Choir on a number of occasions.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1j",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1i",
+                  "text": "In addition to the National Mods the Choir and its soloists regularly appeared in the Gaelic Society of London's local Mods. These were first run in 1913 and were continued (with wartime breaks) up to 1976. These local Mods were without any doubt very useful as a good training ground for the National Mod.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1k",
+                  "text": "As might be expected the choir was forced to close during the Second World War. Since the war, records are somewhat sketchy. The first conductor post war was Dr J Macdonald and who was succeeded in 1951 by Walter Ross, a schoolteacher and much loved conductor, for the next 20 years.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1m",
+                  "text": "The Choir attended the Mods in Glasgow 1948, Inverness 1949, Dunoon 1950, Edinburgh 1951, Oban 1953 and of course there have been many since that date. In 1953 the Choir won the “Cuaich” for top marks in Gaelic. At this same Mod J.C.M. Campbell and his wife repeated their feat of 1928 by winning the duet competition, the winning of this prize twice was remarkable, but to do it after a gap of 24 years was downright astonishing. To top matters Walter Ross, the conductor, received the baton of John G. Sneddon (who had conducted the Oban Choir to success in 1905.)",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1o",
+                  "text": "During the 1950's the Choir visited Brittany where they sang in the folk festival. They also sang on the film soundtracks of “Whisky Galore”, “Silver Darlings”, “Dark Island”, “Rockets Galore” and “The Isle of Skye”. Sir Compton Mackenzie, the author, became a Choir member although I suspect it was a non-singing role.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1q",
+                  "text": "A young lady who achieved much success with the Choir and who appeared in concerts in America, was Kathy Kennedy, whose parents had both been Choir members.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1s",
+                  "text": "The Gaelic Society of London in 1960 formed a Junior Choir, which appeared at the London Mods, in concerts, and made radio broadcasts. A number of its members were to graduate to the Senior Choir. The most notable of these was Alexandra Thompson, who from 1967 onwards won almost every prize going (with the exception of the Traditional). In 1972 at Inverness she created history by being the first person born outside of Scotland to win the Gold Medal.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "order": 3,
+          "menu_title": "Our History"
+        }
+      },
+      {
+        "id": "pages-margrat-duncan-grave-restoration",
+        "slug": "margrat-duncan-grave-restoration",
+        "status": "published",
+        "data": {
+          "title": "Margrat Duncan Grave Restoration",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/1561618-2.jpg",
+            "filename": "1561618-2.jpg"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k1v",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1u",
+                  "text": "In 1925, the great Gaelic singer Margrat Duncan sang with Còisir Lunnainn at our first National Mòd, in Greenock. Margrat sang with our main choir and conducted our ladies’ choir. ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1w",
+                  "text": "This year, to celebrate the 100th anniversary of our first Mòd, Còisir Lunnainn raised funds for the restoration of Margrat’s gravestone in Twickenham Cemetery. We are delighted that the work has been carried out and Margrat’s grave has been restored. ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k21",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k1z",
+                  "href": "https://www.crowdfunder.co.uk/p/margrat-duncan-grave-restoration"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1y",
+                  "text": "We are grateful to all those who donated to this project — there is still some way to go to meet the funding, so all further donations are warmly welcomed. You can donate here: ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k20",
+                  "text": "https://www.crowdfunder.co.uk/p/margrat-duncan-grave-restoration",
+                  "marks": [
+                    "k1z"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k23",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k22",
+                  "text": "When the stonemasons began their work, they discovered that the memorial was much larger than the portion visible above ground. Our thanks go to Kenward & Sons Monumental Masons for their work to restore the gravestone. ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k25",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k24",
+                  "text": "Margaret Duncan, born in Islay in 1888, was one of the greatest Gaelic singers of her time. She won multiple competitions as a soloist and with her duet partner Archibald Ferguson. After the First World War, she moved from Glasgow to London to work as a nurse, and joined Còisir Lunnainn. Margrat passed away in London in 1948 and was buried in Twickenham Cemetery. After her death, the Glasgow Islay Association opened a memorial fund to commemorate her outstanding services to Gaelic music. This resulted in the Margrat Duncan Memorial Trophy, for which Còisir Lunnainn competes alongside other area choirs today. One of our conductors, Fergus, spoke to Cathy NicDhòmhnaill on Radio nan Gàidheal about Margrat Duncan, her connection with our choir and our project to restore her grave. ",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-1",
+              "provider": "audio",
+              "url": "/251020_Fergus%20on%20Naoi%20gu%20Deich.mp3"
+            },
+            {
+              "_type": "block",
+              "_key": "k27",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k26",
+                  "text": "This year, to mark the anniversary and celebrate our connection to Margrat Duncan, we chose all of our own-choice pieces for the 2025 Lochaber Mòd from the 1925 set pieces. Like our choral forebears of a century ago, our lower voices came second in their competition and our other entries didn’t place — but we had a great time.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k29",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k28",
+                  "text": "We look forward to holding a short commemoration at Margrat Duncan’s graveside in Twickenham Cemetery on Sunday 30 November at 3:30pm. If you are able to join us you would be most welcome.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2b",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2a",
+                  "text": "The restored grave",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "image",
+              "_key": "k2c",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image7.jpg"
+              }
+            },
+            {
+              "_type": "block",
+              "_key": "k2e",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2d",
+                  "text": "Works in progress",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "image",
+              "_key": "k2f",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image1.jpg"
+              }
+            },
+            {
+              "_type": "image",
+              "_key": "k2g",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image2.jpg"
+              }
+            },
+            {
+              "_type": "image",
+              "_key": "k2h",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image6.jpg"
+              }
+            },
+            {
+              "_type": "image",
+              "_key": "k2i",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image5.jpg"
+              }
+            },
+            {
+              "_type": "image",
+              "_key": "k2j",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image3.jpg"
+              }
+            },
+            {
+              "_type": "block",
+              "_key": "k2l",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2k",
+                  "text": "The grave before restoration",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "image",
+              "_key": "k2m",
+              "alt": "",
+              "asset": {
+                "url": "/grave-restoration-images/image4.jpg"
+              }
+            }
+          ],
+          "order": 0,
+          "menu_title": "Grave Restoration"
+        }
+      },
+      {
+        "id": "pages-mod-2023",
+        "slug": "mod-2023",
+        "status": "published",
+        "data": {
+          "title": "Mòd 2023",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/0d42b3_45fe5f9f5d4f4b05b982292ca07ccc5d~mv2-copy.webp",
+            "filename": "0d42b3_45fe5f9f5d4f4b05b982292ca07ccc5d~mv2-copy.webp"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k2o",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2n",
+                  "text": "Còisir Lunnainn took part in the Margrat Duncan competition at the Mòd in Paisley this year.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2q",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2p",
+                  "text": "Gràdh Geal Mo Chridhe",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-2",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/Qty0xQ5z6GU?si=1op4zg-h4gy89qZl"
+            },
+            {
+              "_type": "block",
+              "_key": "k2s",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2r",
+                  "text": "An Ataireachd Àrd",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-3",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/Qwf47E4i0VQ?si=_XkGpQtKoiyXYUUw"
+            }
+          ],
+          "order": 3,
+          "menu_title": "Mòd 2023",
+          "group": "mod"
+        }
+      },
+      {
+        "id": "pages-mod-2024",
+        "slug": "mod-2024",
+        "status": "published",
+        "data": {
+          "title": "Mòd 2024",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/img_9809-copy.webp",
+            "filename": "img_9809-copy.webp"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k2u",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2t",
+                  "text": "Còisir Lunnainn took part in the Margrat Duncan competition at the Mòd in Obain this year.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2w",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2v",
+                  "text": "Cumha MhicCriomain",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-4",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/zR6z7gtLCZs?si=KRlaulVjULeakFvQ"
+            },
+            {
+              "_type": "block",
+              "_key": "k2y",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2x",
+                  "text": "Smeòrach Chlann Dòmhnaill",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-5",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/I3CCslpj_cI?si=4DgU2oxpUPyMzuOl"
+            }
+          ],
+          "order": 4,
+          "menu_title": "Mòd 2024",
+          "group": "mod"
+        }
+      },
+      {
+        "id": "pages-mod-2025",
+        "slug": "mod-2025",
+        "status": "published",
+        "data": {
+          "title": "Mòd 2025",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/01113014-1.webp",
+            "filename": "01113014-1.webp"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k30",
+              "style": "h1",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2z",
+                  "text": "Mòd 2025",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k32",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k31",
+                  "text": "Còisir Lunnainn was thrilled to take part in its centenary Mòd in Loch Aber. Though the choir was founded in 1891, the first Mòd we took part in was the 1925 Mòd in Greenock, when Margrat Duncan herself sang with our main choir and conducted our ladies’ choir.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k34",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k33",
+                  "text": "To celebrate this anniversary, we selected our own choice songs for the Margrat Duncan competition, the Area Ladies’ competition and the Groups of 5–10 Singers competition from the prescribed pieces in 1925.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k36",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k35",
+                  "text": "Members of Còisir Lunnainn took part in a wide range of competitions this year. In addition to the Margrat Duncan, the Area Ladies and the Groups of 5–10 Singers competitions, we had two quartets and six duets taking part in those competitions, as well as 23 Còisir Lunnainn entries in various solo competitions at all levels.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k38",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k37",
+                  "text": "Chì Mi Na Mòr-Bheanna",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-6",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/bZyquoLEg4w?si=h6LbZLDryE1wSyII"
+            },
+            {
+              "_type": "block",
+              "_key": "k3a",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k39",
+                  "text": "O ‘s tu ‘s gura tu th’air m’aire",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-7",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/pe4F9NAZV1o?si=gyvoL00dJ2VRy3xw"
+            }
+          ],
+          "order": 5,
+          "menu_title": "Mòd 2025",
+          "group": "mod"
+        }
+      },
+      {
+        "id": "pages-mod-2026",
+        "slug": "mod-2026",
+        "status": "published",
+        "data": {
+          "title": "Mòd 2026",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/dsc00107.jpeg",
+            "filename": "dsc00107.jpeg"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k3c",
+              "style": "h1",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3b",
+                  "text": "Mòd 2026",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3e",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3d",
+                  "text": "A total of 35 Lunnainneers made their way to Glasgow to sing with Còisir Lunnainn across seventeen different competitions this year!",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3g",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3f",
+                  "text": "Maighdeannan na h-Àirigh",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-8",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/r-HwtSgKsxQ?si=yLqh60k-8h1bAdOp"
+            },
+            {
+              "_type": "block",
+              "_key": "k3i",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3h",
+                  "text": "Òran nan Eisirean",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "embed",
+              "_key": "embed-9",
+              "provider": "youtube",
+              "url": "https://www.youtube.com/embed/h0fApOvTS-U?si=KKk6Bxep6f-iUcLs"
+            }
+          ],
+          "order": 6,
+          "menu_title": "Mòd 2026",
+          "group": "mod"
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "events-christmas-carols-2025",
+        "slug": "christmas-carols-2025",
+        "status": "published",
+        "data": {
+          "title": "Christmas Carols 2025",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/carols-2025-3-.webp",
+            "filename": "carols-2025-3-.webp"
+          },
+          "visible": false,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k3k",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3j",
+                  "text": "Còisir Lunnainn invites you to join us for an evening of Gaelic lessons and carols on Saturday, 13 December, starting at 6.30pm. Bi-lingual Gaelic / English booklets with the readings and carols will be available for everyone and you are warmly encouraged to join with the choir singing many of your favourite carols in Gaelic. Festive refreshments will be available afterwards.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3m",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3l",
+                  "text": "The event is free and everyone is welcome. We look forward to seeing you all there!",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "date": "13th December 2025",
+          "time": "6.30pm",
+          "location": "Lumen United Reform Church, 88 Tavistock Pl, London WC1H 9RS",
+          "maps": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12359.697092792303!2d-0.13254205933707988!3d51.526382550957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48761b39e9745d7b%3A0xf6a425f8ac1c4d96!2sLumen%20United%20Reformed%20Church%20%26%20Community%20Centre%20URC!5e1!3m2!1sen!2suk!4v1762212112417!5m2!1sen!2suk"
+        }
+      },
+      {
+        "id": "events-christmas-carols-2026",
+        "slug": "christmas-carols-2026",
+        "status": "published",
+        "data": {
+          "title": "Christmas Carols 2026",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/dsc00107.jpeg",
+            "filename": "dsc00107.jpeg"
+          },
+          "visible": true,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k3o",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3n",
+                  "text": "Celebrate the season with Còisir Lunnainn's Annual Christmas Carol Service on Saturday, 5 December 2026 at 6.30pm. Join us for an evening of Gaelic lessons and traditional Christmas carols, with bilingual Gaelic-English booklets provided so everyone can take part. Whether you grew up with Gaelic or are hearing it for the first time, you'll be warmly welcomed to join in singing some of your favourite Christmas carols. After the service, stay for festive refreshments with choir members and fellow guests. We look forward to celebrating the Christmas season with you!",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "date": "5th December 2026",
+          "time": "6.30pm",
+          "location": "Crown Court Church of Scotland, WC2B 5EZ",
+          "tickets": "🎄 Free entry",
+          "maps": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2712.5351361553476!2d-0.12096459999999998!3d51.51343500000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604cb22e62f5d%3A0x3352af428ce0a531!2sCrown%20Court%20Church%20of%20Scotland!5e1!3m2!1sen!2suk!4v1792941688973!5m2!1sen!2suk"
+        }
+      },
+      {
+        "id": "events-spring-ceilidh",
+        "slug": "spring-ceilidh",
+        "status": "published",
+        "data": {
+          "title": "Spring Ceilidh",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/sng-ceilidh.webp",
+            "filename": "sng-ceilidh.webp"
+          },
+          "visible": false,
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k3q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3p",
+                  "text": "Còisir Lunnainn (the London Gaelic Choir) and Comunn Gàidhlig Lunnainn (the Gaelic Society of London) invite you to celebrate Seachdain na Gàidlig (World Scottish Gaelic Week) with us! This year’s theme for Seachdain na Gàidlig is Ceanglaichean gun Chrìch, which signifies “Building Connections” in English. And what better way for us to build connections with London’s Gaelic speakers and learners, and the wider community of London-based Gaels (whether by heritage or spirit) than with a concert of Gaelic music and a ceilidh dance!",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3s",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3r",
+                  "text": "Starting at 6.30pm, Còisir Lunnainn will perform a short selection of Gaelic songs, including ones where audience participation is strongly encouraged! Then its time for ceilidh dancing, with the amazing Lochnagar ceilidh band accompanying us. Don’t worry if you don’t know your Dashing White Sergeant from your Gay Gordons; there will be a caller to talk you through the dances and help everyone take part. And – of course – it wouldn’t be a ceilidh without a raffle. By the end of the night, you should be walking away with a smile on your face, a new pal or two and (if you are lucky) a prize.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3u",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3t",
+                  "text": "Air a mhaoineachadh le Seachdain na Gàidhlig tro Mhaoin nan Tabhartas Beag, le taic bho Bhòrd na Gàidhlig // Funded by Seachdain na Gàidhlig’s Small Grants Fund with support from Bòrd na Gàidhlig.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3w",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3v",
+                  "text": "Seachdain na Gàidhlig 2025 will take place from 24th February - 2nd March 2025. For a full list of events running throughout the week and information on how to get involved, visit: www.seachdainnagaidhlig.scot.",
+                  "marks": []
+                }
+              ]
+            }
+          ],
+          "date": "1st March 2025",
+          "time": "6:30pm",
+          "location": "London Scottish House, 95 Horseferry Rd, London SW1P 2QS",
+          "tickets": "£20: adults / £10: 11-18 year olds / Free: children under 11",
+          "tickets_link": "https://comunnlunnainn.co.uk/events/default.aspx",
+          "maps": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.9761740640706!2d-0.13565872401876858!3d51.49530471158769!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4876050065aac33b%3A0xf280191f2c68b6e8!2sLondon%20Scottish%20House!5e0!3m2!1sen!2suk!4v1737937232951!5m2!1sen!2suk"
+        }
+      }
+    ],
+    "config": [
+      {
+        "id": "site-config",
+        "slug": "site",
+        "status": "published",
+        "data": {
+          "title": "Site Config",
+          "main_image": {
+            "provider": "external",
+            "id": "",
+            "src": "/01113014-1.webp",
+            "filename": "01113014-1.webp"
+          },
+          "logo": {
+            "provider": "external",
+            "id": "",
+            "src": "/logo.png",
+            "filename": "logo.png"
+          }
+        }
+      }
+    ]
+  }
+}

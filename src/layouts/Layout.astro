@@ -1,17 +1,22 @@
 ---
 import { Font } from "astro:assets";
+import "../styles/global.css";
 import { Image } from "astro:assets";
+import { Image as CmsImage } from "emdash/ui";
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import type { PageData, EventData, SiteConfig } from "../content";
 
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
-import { getCollection, getEntry } from "astro:content";
-const pages = await getCollection("pages");
-const events = await getCollection("events");
-
-const config = await getEntry("config", "site");
+const { entries: pages } = await getEmDashCollection<"pages", PageData>("pages", { status: "published" });
+const { entries: events } = await getEmDashCollection<"events", EventData>("events", {
+  status: "published",
+  orderBy: { slug: "asc" }
+});
+const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
 
 const modPages = pages
   .filter((page) => !!page.data.visible && page.data.group === "mod")
@@ -26,6 +31,7 @@ const otherPages = pages
   <head>
     <Font cssVariable="--font-newsreader" preload />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta charset="UTF-8" />
     <meta
       name="description"
@@ -59,13 +65,11 @@ const otherPages = pages
     <header class="flex items-center p-4 bg-white sticky top-0">
       <a href="/">
         <section class="grid grid-flow-col grid-rows-2">
-          <Image
-            src={config?.data.logo}
+          <CmsImage
+            image={config?.data.logo}
             alt="Choir Logo"
-            width="64"
-            height="80"
-            quality="max"
-            densities={[2]}
+            width={64}
+            height={80}
             class="row-span-2 pr-2 shrink-0"
           />
           <h1 class="row-span-1 text-xl font-thin align-baseline mt-2">
@@ -85,7 +89,7 @@ const otherPages = pages
         }
         {
           otherPages.map((page) => (
-            <a class="hidden lg:inline link" href={page.data.slug}>
+            <a class="hidden lg:inline link" href={`/${page.data.slug}`}>
               {page.data.menu_title}
             </a>
           ))
@@ -101,7 +105,7 @@ const otherPages = pages
                   {modPages.map((page) => (
                     <a
                       class="px-4 py-2 hover:bg-gray-50 link"
-                      href={page.data.slug}
+                      href={`/${page.data.slug}`}
                     >
                       {page.data.menu_title}
                     </a>
@@ -199,7 +203,7 @@ const otherPages = pages
                 .filter((page) => !!page.data.visible)
                 .toSorted((a, b) => a.data.order - b.data.order)
                 .map((page) => (
-                  <a href={page.data.slug}>{page.data.menu_title}</a>
+                  <a href={`/${page.data.slug}`}>{page.data.menu_title}</a>
                 ))
             }
             <!-- <a href="/about">About</a> -->
@@ -262,13 +266,11 @@ const otherPages = pages
     <slot />
     <footer class="p-4 bg-gray-100 mt-12 flex items-center">
       <section class="grid grid-flow-col grid-rows-1">
-        <Image
-          src={config?.data.logo}
+        <CmsImage
+          image={config?.data.logo}
           alt="Choir Logo"
-          width="32"
-          height="40"
-          quality="max"
-          densities={[2]}
+          width={32}
+          height={40}
           class="row-span-2 pr-2 shrink-0"
         />
         <h1 class="row-span-1 text-lg font-thin">C&ograve;isir Lunnainn</h1>

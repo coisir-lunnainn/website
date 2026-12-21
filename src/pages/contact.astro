@@ -48,7 +48,7 @@ if (Astro.request.method === "POST") {
     );
     if (isValid) {
       await env.CONTACT_DETAILS.put(
-        Date.now(),
+        String(Date.now()),
         JSON.stringify({ name, email, message }, null, 2)
       );
 
@@ -134,7 +134,7 @@ Message: ${message}
             <input
               class="appearance-none block w-full bg-gray-200 text-gray-700
                   border-2 border-gray-200 rounded-md py-3 px-4 mb-3 leading-tight
-                  focus:outline-none focus:bg-white focus:border-gray-500"
+                  focus:outline-hidden focus:bg-white focus:border-gray-500"
               name="name"
               type="text"
               placeholder="Margrat Duncan"
@@ -147,7 +147,7 @@ Message: ${message}
             <input
               class="appearance-none block w-full bg-gray-200 text-gray-700
                   border-2 border-gray-200 rounded-md py-3 px-4 mb-3 leading-tight
-                  focus:outline-none focus:bg-white focus:border-gray-500"
+                  focus:outline-hidden focus:bg-white focus:border-gray-500"
               name="email"
               type="email"
               placeholder="margrat.duncan@example.com"
@@ -162,7 +162,7 @@ Message: ${message}
             <textarea
               class="appearance-none block w-full bg-gray-200 text-gray-700
                   border-2 border-gray-200 rounded-md py-3 px-4 mb-3 leading-tight
-                  focus:outline-none focus:bg-white focus:border-gray-500
+                  focus:outline-hidden focus:bg-white focus:border-gray-500
                   resize-none h-32"
               name="message"
               placeholder="I'd like to join the choir/I'd like to invite the choir to sing at an event etc..."
@@ -186,7 +186,7 @@ Message: ${message}
             <button
               type="submit"
               class="bg-black cursor-pointer
-                  appearance-none block rounded-md py-3 px-4 leading-tight flex-grow focus:outline-none
+                  appearance-none block rounded-md py-3 px-4 leading-tight grow focus:outline-hidden
                   text-center font-bold text-white"
               >Submit</button
             >

@@ -2,15 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import Title from "../components/Title.astro";
 import Prose from "../components/Prose.astro";
-import { getCollection } from "astro:content";
 import InfoBox from "../components/InfoBox.astro";
 import Event from "../components/Event.astro";
-import { Image } from "astro:assets";
-import { getEntry } from "astro:content";
-const events = (await getCollection("events")).filter((e) => e.data.visible);
+import { Image } from "emdash/ui";
+import { getEmDashCollection, getEmDashEntry } from "emdash";
+import type { EventData, SiteConfig } from "../content";
+const { entries } = await getEmDashCollection<"events", EventData>("events", {
+  status: "published",
+  orderBy: { slug: "asc" }
+});
 
-const currentEvent = events[0];
-const config = await getEntry("config", "site");
+const currentEvent = entries.find((event) => event.data.visible);
+const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
 ---
 
 <Layout title="Events">
@@ -112,7 +115,7 @@ const config = await getEntry("config", "site");
       !currentEvent && (
         <section class="grid items-end mx-4">
           <Image
-            src={config?.data.main_image}
+            image={config?.data.main_image}
             alt="Members"
             width={1920}
             height={1080}

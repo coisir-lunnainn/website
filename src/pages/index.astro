@@ -1,22 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Image } from "astro:assets";
+import { Image, PortableText } from "emdash/ui";
 import Title from "../components/Title.astro";
 import Prose from "../components/Prose.astro";
 import InfoBox from "../components/InfoBox.astro";
-import { getEntry, render } from "astro:content";
+import { getEmDashEntry } from "emdash";
+import type { PageData, SiteConfig } from "../content";
 
-const entry = await getEntry("pages", "about");
-const { Content } = await render(entry!);
-
-const config = await getEntry("config", "site");
+const { entry } = await getEmDashEntry<"pages", PageData>("pages", "about");
+const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
 ---
 
 <Layout title="Home">
   <main>
     <section class="grid items-end mx-4">
       <Image
-        src={config?.data.main_image}
+        image={config?.data.main_image}
         alt="Members"
         width={1920}
         height={1080}
@@ -34,7 +33,7 @@ const config = await getEntry("config", "site");
     </section>
     <InfoBox src={entry?.data.banner}>
       <Prose>
-        <Content />
+        <PortableText value={entry?.data.body} />
       </Prose>
     </InfoBox>
     <!-- <div class="mx-4">

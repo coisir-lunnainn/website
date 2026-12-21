@@ -1,14 +1,14 @@
 ---
-import type { getCollection } from "astro:content";
-import { render } from "astro:content";
+import type { ContentEntry } from "emdash";
+import { PortableText } from "emdash/ui";
+import type { EventData } from "../content";
 
 interface Props {
-  event: Awaited<ReturnType<typeof getCollection<"events">>>[number];
+  event: ContentEntry<EventData>;
 }
 
 const { event } = Astro.props;
 
-const { Content } = await render(event);
 ---
 
-<Content />
+<PortableText value={event.data.body} />
