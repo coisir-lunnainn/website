@@ -27,7 +27,7 @@ const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "
     </section>
     {
       currentEvent && (
-        <InfoBox src={currentEvent?.data.banner}>
+        <InfoBox src={currentEvent.data.banner} {...currentEvent.edit}>
           <Prose>
             <Event event={currentEvent} />
           </Prose>
@@ -116,9 +116,9 @@ const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "
         <section class="grid items-end mx-4">
           <Image
             image={config?.data.main_image}
-            alt="Members"
-            width={1920}
-            height={1080}
+            alt={config?.data.main_image?.alt ?? "Members"}
+            width={config?.data.main_image?.width ?? 1920}
+            height={config?.data.main_image?.height ?? 1080}
             class="w-full row-start-1 col-start-1 self-start rounded-md opacity-50"
             loading="eager"
           />

@@ -4,11 +4,12 @@ import { Image, PortableText } from "emdash/ui";
 import Title from "../components/Title.astro";
 import Prose from "../components/Prose.astro";
 import InfoBox from "../components/InfoBox.astro";
-import { getEmDashEntry } from "emdash";
+import { getEmDashEntry, getSiteSettings } from "emdash";
 import type { PageData, SiteConfig } from "../content";
 
 const { entry } = await getEmDashEntry<"pages", PageData>("pages", "about");
 const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
+const settings = await getSiteSettings();
 ---
 
 <Layout title="Home">
@@ -16,22 +17,23 @@ const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "
     <section class="grid items-end mx-4">
       <Image
         image={config?.data.main_image}
-        alt="Members"
-        width={1920}
-        height={1080}
+        {...config?.edit.main_image}
+        alt={config?.data.main_image?.alt ?? "Members"}
+        width={config?.data.main_image?.width ?? 1920}
+        height={config?.data.main_image?.height ?? 1080}
         class="w-full row-start-1 col-start-1 self-start rounded-md"
         loading="eager"
       />
       <div
         class="text-center sm:mb-4 mt-4 sm:mt-0 flex flex-col gap-1 sm:max-w-[70ch] sm:mx-auto bg-gray-100 rounded-md sm:row-start-1 col-start-1 p-4 md:p-6"
       >
-        <Title>C&ograve;isir Lunnainn</Title>
+        <Title>{settings.title ?? "Còisir Lunnainn"}</Title>
         <p class="text-[#006838] text-xl font-bold">
-          Ce&ograve;l - C&agrave;irdeas - Cli&ugrave;
+          {settings.tagline ?? "Ceòl - Càirdeas - Cliù"}
         </p>
       </div>
     </section>
-    <InfoBox src={entry?.data.banner}>
+    <InfoBox src={entry?.data.banner} {...entry?.edit}>
       <Prose>
         <PortableText value={entry?.data.body} />
       </Prose>

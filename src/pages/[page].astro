@@ -12,20 +12,22 @@ if (error) throw error;
 if (!entry) return Astro.rewrite("/404");
 ---
 
-<Layout title={entry.data.title}>
-  <main>
+<Layout title={entry.data.title} entry={entry}>
+  <main {...entry.edit}>
     <section class="grid items-end mx-4">
       <Image
         image={entry.data.banner}
-        alt="Members"
-        width={1920}
-        height={1080}
+        {...entry.edit.banner}
+        alt={entry.data.banner?.alt ?? "Members"}
+        width={entry.data.banner?.width ?? 1920}
+        height={entry.data.banner?.height ?? 1080}
         class="w-full row-start-1 col-start-1 self-start rounded-md"
         loading="eager"
       />
 
       <div
         class="text-center sm:mb-4 mt-4 sm:mt-0 flex flex-col gap-1 sm:max-w-[70ch] sm:mx-auto bg-gray-100 rounded-md sm:row-start-1 col-start-1 p-4 md:p-6"
+        {...entry.edit.title}
       >
         <Title>{entry.data.title}</Title>
       </div>
@@ -45,7 +47,7 @@ if (!entry) return Astro.rewrite("/404");
         <Title>{entry?.data.title}</Title>
       </div>
     </section> -->
-    <section class="grid items-center mt-6 max-w-[70ch] mx-auto">
+    <section class="grid items-center mt-6 max-w-[70ch] mx-auto" {...entry.edit.body}>
       <Prose>
         <PortableText value={entry.data.body} />
       </Prose>

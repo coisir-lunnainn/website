@@ -1,30 +1,88 @@
 ---
 import { Font } from "astro:assets";
 import "../styles/global.css";
-import { Image } from "astro:assets";
 import { Image as CmsImage } from "emdash/ui";
-import { getEmDashCollection, getEmDashEntry } from "emdash";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui/hooks";
+import { getEmDashCollection, getEmDashEntry, getMenu, getSiteSettings } from "emdash";
+import { createPublicPageContext } from "emdash/page";
+import { getSeoMeta } from "emdash/seo";
+import type { ContentEntry, MenuItem } from "emdash";
 import type { PageData, EventData, SiteConfig } from "../content";
+import SocialLinks from "../components/SocialLinks.astro";
 
 interface Props {
   title: string;
+  entry?: ContentEntry<PageData>;
 }
 
-const { title } = Astro.props;
-const { entries: pages } = await getEmDashCollection<"pages", PageData>("pages", { status: "published" });
-const { entries: events } = await getEmDashCollection<"events", EventData>("events", {
-  status: "published",
-  orderBy: { slug: "asc" }
+const { title, entry } = Astro.props;
+const [settings, menu, { entries: events }, { entry: config }] = await Promise.all([
+  getSiteSettings(),
+  getMenu("primary"),
+  getEmDashCollection<"events", EventData>("events", { status: "published" }),
+  getEmDashEntry<"config", SiteConfig>("config", "site"),
+]);
+
+const siteTitle = settings.title ?? "Còisir Lunnainn";
+const siteUrl = settings.url || Astro.site?.origin || Astro.url.origin;
+const logo = settings.logo?.url ?? config?.data.logo;
+const seo = getSeoMeta<Pick<PageData, "title">>(entry ?? { data: { title } }, {
+  siteTitle,
+  siteUrl,
+  path: Astro.url.pathname,
+  titleSeparator: settings.seo?.titleSeparator,
+  defaultDescription: "Còisir Lunnainn [kosh-er loon-ein] was founded in London in 1891 and is the oldest running Scottish Gaelic choir in the world.",
+  defaultOgImage: new URL(settings.seo?.defaultOgImage?.url ?? "/meta.png", siteUrl).href,
 });
-const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
+const page = createPublicPageContext({
+  Astro,
+  kind: entry ? "content" : "custom",
+  pageType: "website",
+  title: seo.title,
+  pageTitle: title,
+  description: seo.description,
+  canonical: seo.canonical,
+  image: seo.ogImage,
+  content: entry ? { collection: "pages", id: entry.id, slug: entry.data.slug } : undefined,
+  seo: { ogTitle: seo.title, ogDescription: seo.ogDescription, robots: seo.robots },
+  siteName: siteTitle,
+  siteUrl,
+});
 
-const modPages = pages
-  .filter((page) => !!page.data.visible && page.data.group === "mod")
-  .toSorted((a, b) => a.data.order - b.data.order);
+let items = menu?.items;
+if (!items) {
+  // Existing local databases may predate the primary menu.
+  const { entries: pages } = await getEmDashCollection<"pages", PageData>("pages", {
+    status: "published",
+    orderBy: { order: "asc", slug: "asc" },
+  });
+  const visible = pages.filter((page) => page.data.visible);
+  const toItem = (page: ContentEntry<PageData>): MenuItem => ({
+    id: page.id,
+    label: page.data.menu_title,
+    url: "/" + page.data.slug,
+    children: [],
+  });
+  const modItems = visible.filter((page) => page.data.group === "mod").map(toItem);
+  items = [
+    { id: "events", label: "Events", url: "/events", children: [] },
+    ...visible.filter((page) => page.data.group !== "mod").map(toItem),
+    ...(modItems.length ? [{ id: "mod", label: "At the Mòd", url: "#", children: modItems }] : []),
+    { id: "contact", label: "Get in Touch", url: "/contact", children: [] },
+  ];
+}
 
-const otherPages = pages
-  .filter((page) => !!page.data.visible && page.data.group !== "mod")
-  .toSorted((a, b) => a.data.order - b.data.order);
+const hasEvents = events.some((event) => event.data.visible);
+const isVisible = (item: MenuItem) => item.url.replace(/\/$/, "") !== "/events" || hasEvents;
+const isContact = (item: MenuItem) => item.url.replace(/\/$/, "") === "/contact";
+function flatten(items: MenuItem[]): MenuItem[] {
+  return items.filter(isVisible).flatMap((item) => [
+    ...(item.url !== "#" ? [item] : []),
+    ...flatten(item.children),
+  ]);
+}
+const desktopItems = items.filter(isVisible);
+const mobileItems = flatten(items);
 ---
 
 <html lang="en" class="min-h-full">
@@ -33,232 +91,81 @@ const otherPages = pages
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Còisir Lunnainn [kosh-er loon-ein] was founded in London in 1891 and is the oldest running Scottish Gaelic choir in the world. "
-    />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
-
-    <meta property="og:url" content="https://www.coisirlunnainn.org" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} | Còisir Lunnainn`} />
-    <meta
-      property="og:description"
-      content="Còisir Lunnainn [kosh-er loon-ein] was founded in London in 1891 and is the oldest running Scottish Gaelic choir in the world. "
-    />
-    <meta property="og:image" content="/meta.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content="www.coisirlunnainn.org" />
-    <meta property="twitter:url" content="https://www.coisirlunnainn.org" />
-    <meta name="twitter:title" content={`${title} | Còisir Lunnainn`} />
-    <meta
-      name="twitter:description"
-      content="Còisir Lunnainn [kosh-er loon-ein] was founded in London in 1891 and is the oldest running Scottish Gaelic choir in the world. "
-    />
-    <meta name="twitter:image" content="/meta.png" />
-
-    <title>{title} | Còisir Lunnainn</title>
+    {!settings.favicon?.url && <link rel="icon" type="image/png" href="/favicon.png" />}
+    <title>{seo.title}</title>
+    <EmDashHead page={page} />
   </head>
   <body class="min-h-full font-thin mx-auto max-w-[140ch] font-serif">
-    <header class="flex items-center p-4 bg-white sticky top-0">
+    <EmDashBodyStart page={page} />
+    <header class="flex items-center p-4 bg-white sticky top-0 z-50">
       <a href="/">
         <section class="grid grid-flow-col grid-rows-2">
           <CmsImage
-            image={config?.data.logo}
-            alt="Choir Logo"
+            image={logo}
+            alt={settings.logo?.alt ?? "Choir Logo"}
             width={64}
             height={80}
             class="row-span-2 pr-2 shrink-0"
           />
-          <h1 class="row-span-1 text-xl font-thin align-baseline mt-2">
-            C&ograve;isir Lunnainn
-          </h1>
+          <h1 class="row-span-1 text-xl font-thin align-baseline mt-2">{siteTitle}</h1>
           <h2 class="row-span-1 text-md font-thin">London Gaelic Choir</h2>
         </section>
       </a>
 
-      <nav class="gap-4 font-thin items-center ml-auto hidden sm:flex text-xl">
-        {
-          events.filter((e) => e.data.visible).length > 0 && (
-            <a href="/events" class="hidden lg:inline">
-              Events
-            </a>
-          )
-        }
-        {
-          otherPages.map((page) => (
-            <a class="hidden lg:inline link" href={`/${page.data.slug}`}>
-              {page.data.menu_title}
-            </a>
-          ))
-        }
-        {
-          modPages.length > 0 && (
-            <div class="relative group/mod hidden lg:inline-block">
-              <span class="cursor-default select-none">
-                At the Mòd ▾
-              </span>
-              <div class="absolute right-0 top-full pt-1 hidden group-hover/mod:block z-50">
-                <div class="bg-white shadow-lg rounded-md flex flex-col py-2 min-w-max">
-                  {modPages.map((page) => (
-                    <a
-                      class="px-4 py-2 hover:bg-gray-50 link"
-                      href={`/${page.data.slug}`}
-                    >
-                      {page.data.menu_title}
-                    </a>
-                  ))}
-                </div>
+      <nav class="gap-4 font-thin items-center ml-auto hidden lg:flex text-xl">
+        {desktopItems.map((item) => item.children.length ? (
+          <div class="relative group/mod inline-block">
+            {item.url === "#" ? (
+              <button type="button" class="cursor-default select-none">{item.label} ▾</button>
+            ) : (
+              <a href={item.url} target={item.target} title={item.titleAttr}>{item.label} ▾</a>
+            )}
+            <div class="absolute right-0 top-full pt-1 hidden group-hover/mod:block group-focus-within/mod:block z-50">
+              <div class="bg-white shadow-lg rounded-md flex flex-col py-2 min-w-max">
+                {flatten(item.children).map((child) => (
+                  <a class="px-4 py-2 hover:bg-gray-50 link" href={child.url} target={child.target} title={child.titleAttr}>
+                    {child.label}
+                  </a>
+                ))}
               </div>
             </div>
-          )
-        }
-        <!-- <a href="/about" class="hidden lg:inline">About</a> -->
-        <!-- <a href="/mod-2024" class="hidden lg:inline">Mòd 2024</a> -->
-        <!-- <a href="/mod-2025" class="hidden lg:inline">Mòd 2025</a> -->
-        <!-- <a href="/history" class="hidden lg:inline">Our History</a> -->
-        <!-- <a href="/gallery">Gallery</a> -->
-        <!-- <a href="https://www.facebook.com/CoisirLunnainn/" target="_blank">
-          <Image
-            src="/facebook.svg"
-            alt="Facebook link"
-            width={24}
-            height={24}
-            class="w-6 h-6"
-          />
-        </a> -->
-        <!-- <a href="https://twitter.com/CoisirLunnainn" target="_blank">
-          <Image src={twitter} alt="Twitter link" class="w-6 h-6" />
-        </a> -->
-        <!-- <a href="https://www.instagram.com/coisirlunnainn/" target="_blank">
-          <Image
-            src="/instagram.svg"
-            width={24}
-            height={24}
-            alt="Instagram link"
-            class="w-6 h-6"
-          />
-        </a>
-        <a href="https://www.youtube.com/@coisirlunnainn9924" target="_blank">
-          <Image
-            src="/youtube.svg"
-            width={24}
-            height={24}
-            alt="Youtube link"
-            class="w-6 h-6"
-          />
-        </a> -->
-
-        <a
-          href="/contact"
-          class="rounded-md px-3 ms-3 py-2 bg-black text-white hidden lg:inline"
-          >Get in Touch</a
-        >
+          </div>
+        ) : (
+          <a
+            href={item.url}
+            target={item.target}
+            title={item.titleAttr}
+            class:list={[isContact(item) ? "rounded-md px-3 ms-3 py-2 bg-black text-white" : "link"]}
+          >{item.label}</a>
+        ))}
       </nav>
-      <nav class="lg:hidden ml-auto sm:ml-6">
+      <nav class="lg:hidden ml-auto">
         <input id="menu" type="checkbox" class="peer hidden" />
-        <label for="menu" class="cursor-pointer peer-checked:hidden">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-10 h-10"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        <label for="menu" class="cursor-pointer peer-checked:hidden" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
           </svg>
         </label>
-        <label for="menu" class="cursor-pointer hidden peer-checked:block">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-10 h-10"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M6 18 18 6M6 6l12 12"></path>
+        <label for="menu" class="cursor-pointer hidden peer-checked:block" aria-label="Close menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-10 h-10">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
           </svg>
         </label>
-        <div
-          class="left-0 top-[104px] w-screen h-[calc(100vh-104px)] bg-white hidden peer-checked:block fixed"
-        >
-          <nav class="font-thin items-center flex flex-col text-2xl gap-6 mt-8">
-            {
-              events.filter((e) => e.data.visible).length > 0 && (
-                <a href="/events">Events</a>
-              )
-            }
-            {
-              pages
-                .filter((page) => !!page.data.visible)
-                .toSorted((a, b) => a.data.order - b.data.order)
-                .map((page) => (
-                  <a href={`/${page.data.slug}`}>{page.data.menu_title}</a>
-                ))
-            }
-            <!-- <a href="/about">About</a> -->
-            <!-- <a href="/events">Events</a> -->
-            <!-- <a href="/mod-2024">Mòd 2024</a> -->
-            <!-- <a href="/mod-2025">Mòd 2025</a> -->
-            <!-- <a href="/history">Our History</a> -->
-            <!-- <a href="/gallery">Gallery</a> -->
-            <div class="flex gap-2">
-              <a
-                href="https://www.facebook.com/CoisirLunnainn/"
-                target="_blank"
-              >
-                <Image
-                  src="/facebook.svg"
-                  alt="Facebook link"
-                  width={24}
-                  height={24}
-                  class="w-6 h-6"
-                />
-              </a>
-              <!-- <a href="https://twitter.com/CoisirLunnainn" target="_blank">
-          <Image src={twitter} alt="Twitter link" class="w-6 h-6" />
-        </a> -->
-              <a
-                href="https://www.instagram.com/coisirlunnainn/"
-                target="_blank"
-              >
-                <Image
-                  src="/instagram.svg"
-                  width={24}
-                  height={24}
-                  alt="Instagram link"
-                  class="w-6 h-6"
-                />
-              </a>
-              <a
-                href="https://www.youtube.com/@coisirlunnainn9924"
-                target="_blank"
-              >
-                <Image
-                  src="/youtube.svg"
-                  width={24}
-                  height={24}
-                  alt="Youtube link"
-                  class="w-6 h-6"
-                />
-              </a>
-            </div>
-
-            <a
-              href="/contact"
-              class="rounded-md px-3 py-2 bg-black text-white text-lg"
-              >Get in Touch</a
-            >
+        <div class="left-0 top-[104px] w-screen h-[calc(100vh-104px)] overflow-y-auto bg-white hidden peer-checked:block fixed">
+          <nav class="font-thin items-center flex flex-col text-2xl gap-6 mt-8 pb-8">
+            {mobileItems.map((item) => (
+              <>
+                {isContact(item) && <div class="flex gap-2"><SocialLinks /></div>}
+                <a
+                  href={item.url}
+                  target={item.target}
+                  title={item.titleAttr}
+                  class:list={[isContact(item) && "rounded-md px-3 py-2 bg-black text-white text-lg"]}
+                >{item.label}</a>
+              </>
+            ))}
+            {!mobileItems.some(isContact) && <div class="flex gap-2"><SocialLinks /></div>}
           </nav>
         </div>
       </nav>
@@ -267,47 +174,18 @@ const otherPages = pages
     <footer class="p-4 bg-gray-100 mt-12 flex items-center">
       <section class="grid grid-flow-col grid-rows-1">
         <CmsImage
-          image={config?.data.logo}
-          alt="Choir Logo"
+          image={logo}
+          alt={settings.logo?.alt ?? "Choir Logo"}
           width={32}
           height={40}
           class="row-span-2 pr-2 shrink-0"
         />
-        <h1 class="row-span-1 text-lg font-thin">C&ograve;isir Lunnainn</h1>
+        <h1 class="row-span-1 text-lg font-thin">{siteTitle}</h1>
       </section>
       <nav class="flex gap-3 font-thin items-center ml-auto">
-        <a href="https://www.facebook.com/CoisirLunnainn/" target="_blank">
-          <Image
-            src="/facebook.svg"
-            alt="Facebook link"
-            width={24}
-            height={24}
-            class="w-6 h-6"
-          />
-        </a>
-        <!-- <a href="https://twitter.com/CoisirLunnainn" target="_blank">
-          <Image src={twitter} alt="Twitter link" class="w-6 h-6" />
-        </a> -->
-        <a href="https://www.instagram.com/coisirlunnainn/" target="_blank">
-          <Image
-            src="/instagram.svg"
-            width={24}
-            height={24}
-            alt="Instagram link"
-            class="w-6 h-6"
-          />
-        </a>
-        <a href="https://www.youtube.com/@coisirlunnainn9924" target="_blank">
-          <Image
-            src="/youtube.svg"
-            width={24}
-            height={24}
-            alt="Youtube link"
-            class="w-6 h-6"
-          />
-        </a>
+        <SocialLinks />
       </nav>
     </footer>
+    <EmDashBodyEnd page={page} />
   </body>
 </html>
-<style is:global></style>

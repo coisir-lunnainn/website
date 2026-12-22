@@ -20,7 +20,7 @@ export default defineConfig({
       migrations: { runtime: "check", dev: "auto" }
     })
   ],
-  site: "https://coisirlunnainn.org",
+  site: "https://www.coisirlunnainn.org",
   adapter: cloudflare({
     imageService: "compile"
   }),

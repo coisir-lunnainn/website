@@ -7,7 +7,16 @@
   },
   "settings": {
     "title": "Còisir Lunnainn",
-    "tagline": "Ceòl — Càirdeas — Cliù"
+    "tagline": "Ceòl — Càirdeas — Cliù",
+    "seo": {
+      "titleSeparator": " | ",
+      "robotsTxt": "User-agent: *\nAllow: /\n\nDisallow: /_emdash/\n\nSitemap: https://www.coisirlunnainn.org/sitemap.xml\nSitemap: https://www.coisirlunnainn.org/sitemap-index.xml\n"
+    },
+    "social": {
+      "facebook": "CoisirLunnainn",
+      "instagram": "coisirlunnainn",
+      "youtube": "@coisirlunnainn9924"
+    }
   },
   "collections": [
     {
@@ -156,7 +165,9 @@
             "provider": "external",
             "id": "",
             "src": "/img_9172.webp",
-            "filename": "img_9172.webp"
+            "filename": "img_9172.webp",
+            "width": 3024,
+            "height": 4032
           },
           "visible": false,
           "body": [
@@ -169,7 +180,7 @@
                 {
                   "_type": "span",
                   "_key": "k0",
-                  "text": "Còisir Lunnainn was founded in 1891 and is proud to be the world's oldest Scottish Gaelic choir. We're a friendly non-auditioned choir, and we're always looking for new members!",
+                  "text": "Còisir Lunnainn was founded in 1891 and is proud to be the world’s oldest Scottish Gaelic choir. We’re a friendly non-auditioned choir, and we’re always looking for new members!",
                   "marks": []
                 }
               ]
@@ -197,7 +208,7 @@
                 {
                   "_type": "span",
                   "_key": "k4",
-                  "text": "Our motto is \"Ceòl—Càirdeas—Cliù\", which loosely translates as 'Music—Friendship—Renown', and reflects our core principles of music and friendship, with an additional commitment to sharing our singing more widely.",
+                  "text": "Our motto is “Ceòl—Càirdeas—Cliù”, which loosely translates as ‘Music—Friendship—Renown’, and reflects our core principles of music and friendship, with an additional commitment to sharing our singing more widely.",
                   "marks": []
                 }
               ]
@@ -217,7 +228,9 @@
             "provider": "external",
             "id": "",
             "src": "/img_2810-copy.webp",
-            "filename": "img_2810-copy.webp"
+            "filename": "img_2810-copy.webp",
+            "width": 1766,
+            "height": 851
           },
           "visible": true,
           "body": [
@@ -272,7 +285,7 @@
                 {
                   "_type": "span",
                   "_key": "kc",
-                  "text": "By the 1880's there was a great resurgence in the Gaelic language and London was very much to the forefront of this. In addition to the Gaelic Society, which was probably then at the height of its powers, William Gillies, a brilliant teacher, had formed Gaelic Classes and these included a Gaelic music appreciation class. The Gaelic Society in 1889 staged the world's first ever all Gaelic Concert and this led to a strong movement for the formation of an all Gaelic Choir. It was in 1891 that this agitation was rewarded with the formation of Coisir Chiuil Ghaidhlig Lunnainn.",
+                  "text": "By the 1880’s there was a great resurgence in the Gaelic language and London was very much to the forefront of this. In addition to the Gaelic Society, which was probably then at the height of its powers, William Gillies, a brilliant teacher, had formed Gaelic Classes and these included a Gaelic music appreciation class. The Gaelic Society in 1889 staged the world’s first ever all Gaelic Concert and this led to a strong movement for the formation of an all Gaelic Choir. It was in 1891 that this agitation was rewarded with the formation of Coisir Chiuil Ghaidhlig Lunnainn.",
                   "marks": []
                 }
               ]
@@ -328,7 +341,7 @@
                 {
                   "_type": "span",
                   "_key": "kk",
-                  "text": "The Choir achieved considerable renown and popularity with some outstanding all Gaelic Concerts at some of London's leading concert halls. Reading through the concert programmes one cannot but be impressed with the sheer volume of songs that the Choir performed. One such programme reveals no less than 25 songs. It says much for the dedication of its members to have achieved such a repertoire.",
+                  "text": "The Choir achieved considerable renown and popularity with some outstanding all Gaelic Concerts at some of London’s leading concert halls. Reading through the concert programmes one cannot but be impressed with the sheer volume of songs that the Choir performed. One such programme reveals no less than 25 songs. It says much for the dedication of its members to have achieved such a repertoire.",
                   "marks": []
                 }
               ]
@@ -356,7 +369,7 @@
                 {
                   "_type": "span",
                   "_key": "ko",
-                  "text": "It must be said that not a lot of information is available on the members of this period. It is known that the Choirs in those far off days had an accompanist and that the first of these to be appointed by the Choir was W. MacGregor Stoddart, who as a Headmaster at St Stephen's School and also a direct descendant of Rob Roy.",
+                  "text": "It must be said that not a lot of information is available on the members of this period. It is known that the Choirs in those far off days had an accompanist and that the first of these to be appointed by the Choir was W. MacGregor Stoddart, who as a Headmaster at St Stephen’s School and also a direct descendant of Rob Roy.",
                   "marks": []
                 }
               ]
@@ -370,7 +383,7 @@
                 {
                   "_type": "span",
                   "_key": "kq",
-                  "text": "An important name in the Choir's history is Ranald MacInnes who not only served in the Choir for many years, but his wife, two daughters, son and grandson all sang with the Choir. One daughter Flora Craighead, was for a number of years Choir President and grandson is David Thornley, who now sings with the Lothian Choir.",
+                  "text": "An important name in the Choir’s history is Ranald MacInnes who not only served in the Choir for many years, but his wife, two daughters, son and grandson all sang with the Choir. One daughter Flora Craighead, was for a number of years Choir President and grandson is David Thornley, who now sings with the Lothian Choir.",
                   "marks": []
                 }
               ]
@@ -384,7 +397,7 @@
                 {
                   "_type": "span",
                   "_key": "ks",
-                  "text": "The only singer from these pre-war days whose name is familiar to me is Kenny MacRae, who sang as a soloist with the Choir just before the war. He was very young but was already regarded as one of Gaelic's finest singers and he was to become known as the Gaelic Caruso.",
+                  "text": "The only singer from these pre-war days whose name is familiar to me is Kenny MacRae, who sang as a soloist with the Choir just before the war. He was very young but was already regarded as one of Gaelic’s finest singers and he was to become known as the Gaelic Caruso.",
                   "marks": []
                 }
               ]
@@ -440,7 +453,7 @@
                 {
                   "_type": "span",
                   "_key": "k10",
-                  "text": "“On Sunday 2nd December 1922 the Choir was invited to take part in the service of the Scots Guards at the Guards' Chapel, Wellington Barracks”",
+                  "text": "“On Sunday 2nd December 1922 the Choir was invited to take part in the service of the Scots Guards at the Guards’ Chapel, Wellington Barracks”",
                   "marks": []
                 }
               ]
@@ -496,7 +509,7 @@
                 {
                   "_type": "span",
                   "_key": "k18",
-                  "text": "The Choir's First Appearance at a National Mòd",
+                  "text": "The Choir’s First Appearance at a National Mòd",
                   "marks": []
                 }
               ]
@@ -566,7 +579,7 @@
                 {
                   "_type": "span",
                   "_key": "k1i",
-                  "text": "In addition to the National Mods the Choir and its soloists regularly appeared in the Gaelic Society of London's local Mods. These were first run in 1913 and were continued (with wartime breaks) up to 1976. These local Mods were without any doubt very useful as a good training ground for the National Mod.",
+                  "text": "In addition to the National Mods the Choir and its soloists regularly appeared in the Gaelic Society of London’s local Mods. These were first run in 1913 and were continued (with wartime breaks) up to 1976. These local Mods were without any doubt very useful as a good training ground for the National Mod.",
                   "marks": []
                 }
               ]
@@ -608,7 +621,7 @@
                 {
                   "_type": "span",
                   "_key": "k1o",
-                  "text": "During the 1950's the Choir visited Brittany where they sang in the folk festival. They also sang on the film soundtracks of “Whisky Galore”, “Silver Darlings”, “Dark Island”, “Rockets Galore” and “The Isle of Skye”. Sir Compton Mackenzie, the author, became a Choir member although I suspect it was a non-singing role.",
+                  "text": "During the 1950’s the Choir visited Brittany where they sang in the folk festival. They also sang on the film soundtracks of “Whisky Galore”, “Silver Darlings”, “Dark Island”, “Rockets Galore” and “The Isle of Skye”. Sir Compton Mackenzie, the author, became a Choir member although I suspect it was a non-singing role.",
                   "marks": []
                 }
               ]
@@ -656,7 +669,9 @@
             "provider": "external",
             "id": "",
             "src": "/1561618-2.jpg",
-            "filename": "1561618-2.jpg"
+            "filename": "1561618-2.jpg",
+            "width": 848,
+            "height": 477
           },
           "visible": true,
           "body": [
@@ -798,7 +813,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image7.jpg"
-              }
+              },
+              "width": 1440,
+              "height": 1920
             },
             {
               "_type": "block",
@@ -820,7 +837,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image1.jpg"
-              }
+              },
+              "width": 1500,
+              "height": 1999
             },
             {
               "_type": "image",
@@ -828,7 +847,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image2.jpg"
-              }
+              },
+              "width": 1500,
+              "height": 1999
             },
             {
               "_type": "image",
@@ -836,7 +857,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image6.jpg"
-              }
+              },
+              "width": 1500,
+              "height": 1999
             },
             {
               "_type": "image",
@@ -844,7 +867,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image5.jpg"
-              }
+              },
+              "width": 1500,
+              "height": 1999
             },
             {
               "_type": "image",
@@ -852,7 +877,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image3.jpg"
-              }
+              },
+              "width": 1500,
+              "height": 1999
             },
             {
               "_type": "block",
@@ -874,7 +901,9 @@
               "alt": "",
               "asset": {
                 "url": "/grave-restoration-images/image4.jpg"
-              }
+              },
+              "width": 1500,
+              "height": 1999
             }
           ],
           "order": 0,
@@ -891,7 +920,9 @@
             "provider": "external",
             "id": "",
             "src": "/0d42b3_45fe5f9f5d4f4b05b982292ca07ccc5d~mv2-copy.webp",
-            "filename": "0d42b3_45fe5f9f5d4f4b05b982292ca07ccc5d~mv2-copy.webp"
+            "filename": "0d42b3_45fe5f9f5d4f4b05b982292ca07ccc5d~mv2-copy.webp",
+            "width": 1812,
+            "height": 945
           },
           "visible": true,
           "body": [
@@ -965,7 +996,9 @@
             "provider": "external",
             "id": "",
             "src": "/img_9809-copy.webp",
-            "filename": "img_9809-copy.webp"
+            "filename": "img_9809-copy.webp",
+            "width": 5514,
+            "height": 2154
           },
           "visible": true,
           "body": [
@@ -1039,7 +1072,9 @@
             "provider": "external",
             "id": "",
             "src": "/01113014-1.webp",
-            "filename": "01113014-1.webp"
+            "filename": "01113014-1.webp",
+            "width": 5364,
+            "height": 2157
           },
           "visible": true,
           "body": [
@@ -1155,7 +1190,9 @@
             "provider": "external",
             "id": "",
             "src": "/dsc00107.jpeg",
-            "filename": "dsc00107.jpeg"
+            "filename": "dsc00107.jpeg",
+            "width": 4240,
+            "height": 2832
           },
           "visible": true,
           "body": [
@@ -1245,7 +1282,9 @@
             "provider": "external",
             "id": "",
             "src": "/carols-2025-3-.webp",
-            "filename": "carols-2025-3-.webp"
+            "filename": "carols-2025-3-.webp",
+            "width": 1080,
+            "height": 1080
           },
           "visible": false,
           "body": [
@@ -1294,7 +1333,9 @@
             "provider": "external",
             "id": "",
             "src": "/dsc00107.jpeg",
-            "filename": "dsc00107.jpeg"
+            "filename": "dsc00107.jpeg",
+            "width": 4240,
+            "height": 2832
           },
           "visible": true,
           "body": [
@@ -1307,7 +1348,7 @@
                 {
                   "_type": "span",
                   "_key": "k3n",
-                  "text": "Celebrate the season with Còisir Lunnainn's Annual Christmas Carol Service on Saturday, 5 December 2026 at 6.30pm. Join us for an evening of Gaelic lessons and traditional Christmas carols, with bilingual Gaelic-English booklets provided so everyone can take part. Whether you grew up with Gaelic or are hearing it for the first time, you'll be warmly welcomed to join in singing some of your favourite Christmas carols. After the service, stay for festive refreshments with choir members and fellow guests. We look forward to celebrating the Christmas season with you!",
+                  "text": "Celebrate the season with Còisir Lunnainn’s Annual Christmas Carol Service on Saturday, 5 December 2026 at 6.30pm. Join us for an evening of Gaelic lessons and traditional Christmas carols, with bilingual Gaelic-English booklets provided so everyone can take part. Whether you grew up with Gaelic or are hearing it for the first time, you’ll be warmly welcomed to join in singing some of your favourite Christmas carols. After the service, stay for festive refreshments with choir members and fellow guests. We look forward to celebrating the Christmas season with you!",
                   "marks": []
                 }
               ]
@@ -1330,7 +1371,9 @@
             "provider": "external",
             "id": "",
             "src": "/sng-ceilidh.webp",
-            "filename": "sng-ceilidh.webp"
+            "filename": "sng-ceilidh.webp",
+            "width": 1414,
+            "height": 2000
           },
           "visible": false,
           "body": [
@@ -1411,16 +1454,81 @@
             "provider": "external",
             "id": "",
             "src": "/01113014-1.webp",
-            "filename": "01113014-1.webp"
+            "filename": "01113014-1.webp",
+            "width": 5364,
+            "height": 2157
           },
           "logo": {
             "provider": "external",
             "id": "",
             "src": "/logo.png",
-            "filename": "logo.png"
+            "filename": "logo.png",
+            "width": 1280,
+            "height": 1580
           }
         }
       }
     ]
-  }
+  },
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Primary navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Events",
+          "url": "/events"
+        },
+        {
+          "type": "page",
+          "collection": "pages",
+          "ref": "pages-margrat-duncan-grave-restoration",
+          "label": "Grave Restoration"
+        },
+        {
+          "type": "page",
+          "collection": "pages",
+          "ref": "pages-history",
+          "label": "Our History"
+        },
+        {
+          "type": "custom",
+          "label": "At the Mòd",
+          "url": "#",
+          "children": [
+            {
+              "type": "page",
+              "collection": "pages",
+              "ref": "pages-mod-2023",
+              "label": "Mòd 2023"
+            },
+            {
+              "type": "page",
+              "collection": "pages",
+              "ref": "pages-mod-2024",
+              "label": "Mòd 2024"
+            },
+            {
+              "type": "page",
+              "collection": "pages",
+              "ref": "pages-mod-2025",
+              "label": "Mòd 2025"
+            },
+            {
+              "type": "page",
+              "collection": "pages",
+              "ref": "pages-mod-2026",
+              "label": "Mòd 2026"
+            }
+          ]
+        },
+        {
+          "type": "custom",
+          "label": "Get in Touch",
+          "url": "/contact"
+        }
+      ]
+    }
+  ]
 }

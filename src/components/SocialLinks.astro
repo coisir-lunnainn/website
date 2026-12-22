@@ -1,0 +1,16 @@
+---
+import { getSiteSettings } from "emdash";
+import { Image } from "astro:assets";
+
+const { social = { facebook: "CoisirLunnainn", instagram: "coisirlunnainn", youtube: "@coisirlunnainn9924" } } = await getSiteSettings();
+const links = [
+  { name: "Facebook", icon: "/facebook.svg", handle: social.facebook, base: "https://www.facebook.com/" },
+  { name: "Instagram", icon: "/instagram.svg", handle: social.instagram, base: "https://www.instagram.com/" },
+  { name: "Youtube", icon: "/youtube.svg", handle: social.youtube, base: "https://www.youtube.com/" },
+].filter(({ handle }) => handle);
+---
+{links.map(({ name, icon, handle, base }) => (
+  <a href={base + handle} target="_blank" rel="noopener noreferrer">
+    <Image src={icon} alt={name + " link"} width={24} height={24} class="w-6 h-6" />
+  </a>
+))}

@@ -1,21 +1,23 @@
 ---
 import { Image } from "emdash/ui";
 import type { MediaValue } from "emdash";
+import type { HTMLAttributes } from "astro/types";
 
-interface Props {
+interface Props extends HTMLAttributes<"section"> {
   src?: MediaValue;
 }
 
-const { src } = Astro.props;
+const { src, ...attrs } = Astro.props;
 ---
 
 <section
   class="grid items-center m-4 gap-4 grid-flow-row grid-rows-2 grid-cols-1 md:grid-rows-1 md:grid-cols-2"
+  {...attrs}
 >
   <div
     class="relative row-start-1 col-start-1 w-full h-full self-start rounded-md overflow-hidden"
   >
-    <Image image={src} alt={src?.alt ?? ""} class="absolute inset-0 w-full h-full object-cover" />
+    <Image image={src} alt={src?.alt ?? ""} class="absolute inset-0 w-full h-full! object-cover object-center" />
   </div>
   <!-- <Image
     {src}

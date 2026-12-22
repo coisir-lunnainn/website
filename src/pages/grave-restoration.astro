@@ -1,17 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Prose from '../components/Prose.astro';
-import { Image } from 'astro:assets';
-import restoration from '../images/grave-restoration.jpg';
+import { Image } from 'emdash/ui';
+import { getEmDashEntry } from 'emdash';
+import type { PageData } from '../content';
+
+const { entry } = await getEmDashEntry<"pages", PageData>("pages", "margrat-duncan-grave-restoration");
 ---
 
 <Layout title="Margrat Duncan Grave Restoration">
   <main>
     <section class="grid items-end h-96">
       <Image
-        src={restoration}
+        image={entry?.data.banner ?? "/grave-restoration.jpg"}
         alt="History"
-        class="w-full row-start-1 col-start-1 object-cover h-96"
+        class="w-full row-start-1 col-start-1 object-cover h-96!"
         loading="eager"
       />
       <div
