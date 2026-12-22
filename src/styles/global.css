@@ -19,5 +19,14 @@
   font-size: 1.125rem;
   font-weight: inherit;
   line-height: 1.75rem;
+  text-align: center;
   text-decoration: none;
+}
+
+:root .prose .emdash-buttons--vertical {
+  align-items: stretch;
+}
+
+:root .prose .emdash-buttons--horizontal {
+  justify-content: center;
 }
