@@ -17,6 +17,7 @@ export default defineConfig({
     emdash({
       database: d1({ binding: "DB" }),
       storage: r2({ binding: "MEDIA" }),
+      maxUploadSize: 90 * 1024 * 1024,
       migrations: { runtime: "check", dev: "auto" }
     })
   ],
