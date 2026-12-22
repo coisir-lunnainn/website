@@ -8,11 +8,11 @@ a fresh database, include the seed content to import the existing choir pages,
 events and site configuration. The local development server also provides a
 development-only setup shortcut in its startup output.
 
-Run `pnpm build` to check and build the site. `pnpm deploy` deploys using `cf`
-and the bindings in `cloudflare.config.ts`; authenticate with `pnpm exec cf auth login`
-first. The contact form uses the `SITE_VERIFY` secret. The first deployment can
-provision the D1 and R2 resources by name. Complete CMS setup on the deployed
-domain and include the seed content there as well.
+Run `pnpm build` to check and build the site. `pnpm deploy` applies and verifies
+EmDash's deployment migration manifest against the provisioned production D1
+database before deploying using `cf`. Workers Builds supplies its D1-enabled
+API token. The contact form uses the `SITE_VERIFY` secret. Complete CMS setup
+on the deployed domain and include the seed content there as well.
 
 The site uses static assets for the existing media and standard R2 storage for
 new uploads. No paid-only Worker Loader or Cloudflare Images binding is required.

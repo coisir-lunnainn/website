@@ -16,7 +16,8 @@ export default defineConfig({
     react(),
     emdash({
       database: d1({ binding: "DB" }),
-      storage: r2({ binding: "MEDIA" })
+      storage: r2({ binding: "MEDIA" }),
+      migrations: { runtime: "check", dev: "auto" }
     })
   ],
   site: "https://coisirlunnainn.org",

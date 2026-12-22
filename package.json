@@ -9,7 +9,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "pnpm build && cf deploy --prebuilt",
+    "deploy": "pnpm build && node scripts/migrate-production.mjs && cf deploy --prebuilt",
     "generate-types": "cf workers types"
   },
   "dependencies": {
