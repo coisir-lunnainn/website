@@ -3,11 +3,11 @@ import { Font } from "astro:assets";
 import "../styles/global.css";
 import { Image as CmsImage } from "emdash/ui";
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui/hooks";
-import { getEmDashCollection, getEmDashEntry, getMenu, getSiteSettings } from "emdash";
+import { getEmDashCollection, getMenu, getSiteSettings } from "emdash";
 import { createPublicPageContext } from "emdash/page";
 import { getSeoMeta } from "emdash/seo";
 import type { ContentEntry, MenuItem } from "emdash";
-import type { PageData, EventData, SiteConfig } from "../content";
+import type { PageData, EventData } from "../content";
 import SocialLinks from "../components/SocialLinks.astro";
 
 interface Props {
@@ -16,16 +16,15 @@ interface Props {
 }
 
 const { title, entry } = Astro.props;
-const [settings, menu, { entries: events }, { entry: config }] = await Promise.all([
+const [settings, menu, { entries: events }] = await Promise.all([
   getSiteSettings(),
   getMenu("primary"),
   getEmDashCollection<"events", EventData>("events", { status: "published" }),
-  getEmDashEntry<"config", SiteConfig>("config", "site"),
 ]);
 
 const siteTitle = settings.title ?? "Còisir Lunnainn";
 const siteUrl = settings.url || Astro.site?.origin || Astro.url.origin;
-const logo = settings.logo?.url ?? config?.data.logo;
+const logo = settings.logo?.url ?? "/logo.png";
 const seo = getSeoMeta<Pick<PageData, "title">>(entry ?? { data: { title } }, {
   siteTitle,
   siteUrl,
@@ -43,34 +42,13 @@ const page = createPublicPageContext({
   description: seo.description,
   canonical: seo.canonical,
   image: seo.ogImage,
-  content: entry ? { collection: "pages", id: entry.id, slug: entry.data.slug } : undefined,
+  content: entry ? { collection: "pages", id: entry.data.id, slug: entry.data.slug } : undefined,
   seo: { ogTitle: seo.title, ogDescription: seo.ogDescription, robots: seo.robots },
   siteName: siteTitle,
   siteUrl,
 });
 
-let items = menu?.items;
-if (!items) {
-  // Existing local databases may predate the primary menu.
-  const { entries: pages } = await getEmDashCollection<"pages", PageData>("pages", {
-    status: "published",
-    orderBy: { order: "asc", slug: "asc" },
-  });
-  const visible = pages.filter((page) => page.data.visible);
-  const toItem = (page: ContentEntry<PageData>): MenuItem => ({
-    id: page.id,
-    label: page.data.menu_title,
-    url: "/" + page.data.slug,
-    children: [],
-  });
-  const modItems = visible.filter((page) => page.data.group === "mod").map(toItem);
-  items = [
-    { id: "events", label: "Events", url: "/events", children: [] },
-    ...visible.filter((page) => page.data.group !== "mod").map(toItem),
-    ...(modItems.length ? [{ id: "mod", label: "At the Mòd", url: "#", children: modItems }] : []),
-    { id: "contact", label: "Get in Touch", url: "/contact", children: [] },
-  ];
-}
+const items = menu?.items ?? [];
 
 const hasEvents = events.some((event) => event.data.visible);
 const isVisible = (item: MenuItem) => item.url.replace(/\/$/, "") !== "/events" || hasEvents;

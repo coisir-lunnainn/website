@@ -14,10 +14,11 @@ database before deploying using `cf`. Workers Builds supplies its D1-enabled
 API token. The contact form uses the `SITE_VERIFY` secret. Complete CMS setup
 on the deployed domain and include the seed content there as well.
 
-The production site's photos, logo, favicon and social preview image are managed
-in EmDash's media library using standard R2 storage. The seed retains static
-image URLs for fresh database setup without bundling large media files into the
-Worker. The seed also creates the primary navigation menu.
+The production site's photos, logo, favicon, social preview image and radio
+interview are managed in EmDash's media library using standard R2 storage.
+The seed retains static media URLs for fresh database setup without bundling
+large media files into the Worker. The seed also creates the primary navigation
+menu.
 
 Use EmDash's Navigation Menus, Site Settings and SEO panels to edit the menu,
 site identity, social accounts and metadata. The home cover is in Site Config,

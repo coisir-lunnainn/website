@@ -1,13 +1,10 @@
 import type { MediaValue, PortableTextBlock } from "emdash";
 
 export interface PageData {
+  id: string;
   title: string;
   slug: string;
   banner?: MediaValue;
-  order: number;
-  menu_title: string;
-  visible: boolean;
-  group?: string;
   body: PortableTextBlock[];
 }
 
@@ -26,5 +23,4 @@ export interface EventData {
 
 export interface SiteConfig {
   main_image?: MediaValue;
-  logo?: MediaValue;
 }

@@ -40,28 +40,6 @@
           "type": "image"
         },
         {
-          "slug": "order",
-          "label": "Menu order",
-          "type": "integer",
-          "defaultValue": 0
-        },
-        {
-          "slug": "menu_title",
-          "label": "Menu label",
-          "type": "string"
-        },
-        {
-          "slug": "visible",
-          "label": "Show in menu",
-          "type": "boolean",
-          "defaultValue": true
-        },
-        {
-          "slug": "group",
-          "label": "Menu group",
-          "type": "string"
-        },
-        {
           "slug": "body",
           "label": "Body",
           "type": "portableText"
@@ -144,11 +122,6 @@
           "slug": "main_image",
           "label": "Main image",
           "type": "image"
-        },
-        {
-          "slug": "logo",
-          "label": "Logo",
-          "type": "image"
         }
       ]
     }
@@ -169,7 +142,6 @@
             "width": 3024,
             "height": 4032
           },
-          "visible": false,
           "body": [
             {
               "_type": "block",
@@ -213,9 +185,7 @@
                 }
               ]
             }
-          ],
-          "order": 2,
-          "menu_title": "About"
+          ]
         }
       },
       {
@@ -232,7 +202,6 @@
             "width": 1766,
             "height": 851
           },
-          "visible": true,
           "body": [
             {
               "_type": "block",
@@ -654,9 +623,7 @@
                 }
               ]
             }
-          ],
-          "order": 3,
-          "menu_title": "Our History"
+          ]
         }
       },
       {
@@ -673,7 +640,6 @@
             "width": 848,
             "height": 477
           },
-          "visible": true,
           "body": [
             {
               "_type": "block",
@@ -905,9 +871,7 @@
               "width": 1500,
               "height": 1999
             }
-          ],
-          "order": 0,
-          "menu_title": "Grave Restoration"
+          ]
         }
       },
       {
@@ -924,7 +888,6 @@
             "width": 1812,
             "height": 945
           },
-          "visible": true,
           "body": [
             {
               "_type": "block",
@@ -955,10 +918,14 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-2",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/Qty0xQ5z6GU?si=1op4zg-h4gy89qZl"
+              "src": "https://www.youtube.com/embed/Qty0xQ5z6GU",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             },
             {
               "_type": "block",
@@ -975,15 +942,16 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-3",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/Qwf47E4i0VQ?si=_XkGpQtKoiyXYUUw"
+              "src": "https://www.youtube.com/embed/Qwf47E4i0VQ",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             }
-          ],
-          "order": 3,
-          "menu_title": "Mòd 2023",
-          "group": "mod"
+          ]
         }
       },
       {
@@ -1000,7 +968,6 @@
             "width": 5514,
             "height": 2154
           },
-          "visible": true,
           "body": [
             {
               "_type": "block",
@@ -1031,10 +998,14 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-4",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/zR6z7gtLCZs?si=KRlaulVjULeakFvQ"
+              "src": "https://www.youtube.com/embed/zR6z7gtLCZs",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             },
             {
               "_type": "block",
@@ -1051,15 +1022,16 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-5",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/I3CCslpj_cI?si=4DgU2oxpUPyMzuOl"
+              "src": "https://www.youtube.com/embed/I3CCslpj_cI",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             }
-          ],
-          "order": 4,
-          "menu_title": "Mòd 2024",
-          "group": "mod"
+          ]
         }
       },
       {
@@ -1076,7 +1048,6 @@
             "width": 5364,
             "height": 2157
           },
-          "visible": true,
           "body": [
             {
               "_type": "block",
@@ -1149,10 +1120,14 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-6",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/bZyquoLEg4w?si=h6LbZLDryE1wSyII"
+              "src": "https://www.youtube.com/embed/bZyquoLEg4w",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             },
             {
               "_type": "block",
@@ -1169,15 +1144,16 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-7",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/pe4F9NAZV1o?si=gyvoL00dJ2VRy3xw"
+              "src": "https://www.youtube.com/embed/pe4F9NAZV1o",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             }
-          ],
-          "order": 5,
-          "menu_title": "Mòd 2025",
-          "group": "mod"
+          ]
         }
       },
       {
@@ -1194,7 +1170,6 @@
             "width": 4240,
             "height": 2832
           },
-          "visible": true,
           "body": [
             {
               "_type": "block",
@@ -1239,10 +1214,14 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-8",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/r-HwtSgKsxQ?si=yLqh60k-8h1bAdOp"
+              "src": "https://www.youtube.com/embed/r-HwtSgKsxQ",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             },
             {
               "_type": "block",
@@ -1259,15 +1238,230 @@
               ]
             },
             {
-              "_type": "embed",
+              "_type": "iframe",
               "_key": "embed-9",
-              "provider": "youtube",
-              "url": "https://www.youtube.com/embed/h0fApOvTS-U?si=KKk6Bxep6f-iUcLs"
+              "src": "https://www.youtube.com/embed/h0fApOvTS-U",
+              "title": "YouTube video",
+              "width": 560,
+              "height": 315,
+              "allow": "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+              "allowFullscreen": true
             }
-          ],
-          "order": 6,
-          "menu_title": "Mòd 2026",
-          "group": "mod"
+          ]
+        }
+      },
+      {
+        "id": "pages-grave-restoration",
+        "slug": "grave-restoration",
+        "status": "published",
+        "data": {
+          "title": "Margrat Duncan Grave Restoration",
+          "banner": {
+            "provider": "external",
+            "id": "",
+            "src": "/1561618-2.jpg",
+            "filename": "1561618-2.jpg",
+            "width": 848,
+            "height": 477
+          },
+          "body": [
+            {
+              "_type": "block",
+              "_key": "k2",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k0",
+                  "href": "https://www.crowdfunder.co.uk/p/margrat-duncan-grave-restoration"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1",
+                  "text": "Donate Now!",
+                  "marks": [
+                    "k0"
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3",
+                  "text": "Margrat McIsaac Duncan was one of the greatest Gaelic singers of her time. She was born in Islay in 1888 and began singing at an early age, winning the Junior Silver Medal at the Inverness Mòd in 1903, and the Gold Medal at the Stirling Mòd in 1909. Margrat moved to London where she sang with Còisir Lunnainn, the London Gaelic Choir. She was offered the conductorship of the choir, but was unable to commit because of touring obligations. Instead, she served on the choir’s music committee and conducted the Còisir Lunnainn Ladies’ Choir at Còisir Lunnain’s first Mòd in Greenock in 1925.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5",
+                  "text": "Margrat passed away in London in 1948 and was buried in Twickenham Cemetery. After her death, the Glasgow Islay Association opened a memorial fund to perpetuate her legacy and commemorate her long and outstanding services to Gaelic music. This resulted in the Margrat Duncan Memorial Trophy, for which Còisir Lunnainn competes alongside other area choirs today.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k8",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7",
+                  "text": "Last year, before the Mòd in Paisley, members of Còisir Lunnainn made a pilgrimage to Margrat’s grave and noted that the headstone had become faded and lopsided over the years and that the ground around the grave had become uneven.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ka",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9",
+                  "text": "Còisir Lunnainn is working to have Margrat’s grave restored as a way to show our appreciation for this remarkable singer, someone we are proud to count as part of the Còisir Lunnainn family.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kc",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kb",
+                  "text": "We have received quotations for the work necessary to restore the grave, and they come to a little more than £2000. Còisir Lunnainn will be giving a substantial donation to this sum, and raising funds through concerts and events during 2024. We hope to make up the rest of the amount in donations from our fellow choirs and from individuals and organisations all over the world who want to contribute to commemorating Margrat Duncan.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ke",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kd",
+                  "text": "Any remaining amount from this fundraising effort, after the restoration of Margrat’s gravestone will be donated to the following charities:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ki",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "kf",
+                  "href": "https://scotscare.com"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "Scotscare",
+                  "marks": [
+                    "kf"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kh",
+                  "text": ", the charity for Scots in London",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "km",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "kj",
+                  "href": "https://www.agar-trust.org.uk"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "The Agar Trust",
+                  "marks": [
+                    "kj"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kl",
+                  "text": ", supporting young people in rural Scotland, who demonstrate exceptional musical ability and potential and wish to further their musical education",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kq",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "kn",
+                  "href": "https://glpt.org.uk/about/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "Urras Brosnachaidh na Gàidhlig",
+                  "marks": [
+                    "kn"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kp",
+                  "text": ", the Gaelic Language Promotion Trust, working across Scotland to support and promote the teaching, learning and use of Gaelic, and the study and cultivation of Gaelic literature, history music and art",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            }
+          ]
         }
       }
     ],
@@ -1457,14 +1651,6 @@
             "filename": "01113014-1.webp",
             "width": 5364,
             "height": 2157
-          },
-          "logo": {
-            "provider": "external",
-            "id": "",
-            "src": "/logo.png",
-            "filename": "logo.png",
-            "width": 1280,
-            "height": 1580
           }
         }
       }
