@@ -53,8 +53,7 @@ const instagram = settings.social?.instagram?.trim().replace(/^@/, "");
       </Prose>
     </InfoBox>
     {latestProject && (
-      <section class="mx-4 mt-10" aria-labelledby="latest-project">
-        <h2 id="latest-project" class="mb-4 text-center text-2xl md:text-3xl">Latest project</h2>
+      <section class="mx-4 mt-10" aria-label="Latest project">
         <article
           class:list={["grid overflow-hidden rounded-md bg-gray-100", latestProject.data.banner && "md:grid-cols-2"]}
           {...latestProject.edit}
@@ -70,7 +69,7 @@ const instagram = settings.social?.instagram?.trim().replace(/^@/, "");
             </a>
           )}
           <div class="flex flex-col items-start justify-center px-6 py-5 md:p-8">
-            <h3 class="text-2xl md:text-3xl">{latestProject.data.title}</h3>
+            <h2 class="text-2xl md:text-3xl">{latestProject.data.title}</h2>
             {introduction && (
               <div class="prose sm:prose-lg mt-3">
                 <PortableText value={[introduction]} />
@@ -100,7 +99,6 @@ const instagram = settings.social?.instagram?.trim().replace(/^@/, "");
             <h2 class="text-2xl md:text-3xl">Follow us on Instagram</h2>
             <p class="mt-1 text-lg text-white/90">@{instagram}</p>
           </div>
-          <span aria-hidden="true" class="text-3xl">↗</span>
         </a>
       </section>
     )}
