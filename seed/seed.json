@@ -872,6 +872,11 @@
               "height": 1999
             }
           ]
+        },
+        "taxonomies": {
+          "tag": [
+            "project"
+          ]
         }
       },
       {
@@ -1667,10 +1672,17 @@
           "url": "/events"
         },
         {
-          "type": "page",
-          "collection": "pages",
-          "ref": "pages-margrat-duncan-grave-restoration",
-          "label": "Grave Restoration"
+          "type": "custom",
+          "label": "Projects",
+          "url": "#",
+          "children": [
+            {
+              "type": "page",
+              "collection": "pages",
+              "ref": "pages-margrat-duncan-grave-restoration",
+              "label": "Grave Restoration"
+            }
+          ]
         },
         {
           "type": "page",
@@ -1713,6 +1725,23 @@
           "type": "custom",
           "label": "Get in Touch",
           "url": "/contact"
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "tag",
+      "label": "Tags",
+      "labelSingular": "Tag",
+      "hierarchical": false,
+      "collections": [
+        "pages"
+      ],
+      "terms": [
+        {
+          "slug": "project",
+          "label": "Project"
         }
       ]
     }

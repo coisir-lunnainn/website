@@ -4,12 +4,26 @@ import { Image, PortableText } from "emdash/ui";
 import Title from "../components/Title.astro";
 import Prose from "../components/Prose.astro";
 import InfoBox from "../components/InfoBox.astro";
-import { getEmDashEntry, getSiteSettings } from "emdash";
+import { getEmDashCollection, getEmDashEntry, getSiteSettings } from "emdash";
 import type { PageData, SiteConfig } from "../content";
 
-const { entry } = await getEmDashEntry<"pages", PageData>("pages", "about");
-const { entry: config } = await getEmDashEntry<"config", SiteConfig>("config", "site");
-const settings = await getSiteSettings();
+const [{ entry }, { entry: config }, settings, { entries: projects }] = await Promise.all([
+  getEmDashEntry<"pages", PageData>("pages", "about"),
+  getEmDashEntry<"config", SiteConfig>("config", "site"),
+  getSiteSettings(),
+  getEmDashCollection<"pages", PageData>("pages", {
+    status: "published",
+    where: { tag: "project" },
+    orderBy: { published_at: "desc" },
+    limit: 1,
+  }),
+]);
+
+const latestProject = projects[0];
+const introduction = latestProject?.data.body?.find(
+  (block) => block._type === "block" && block.style === "normal"
+);
+const instagram = settings.social?.instagram?.trim().replace(/^@/, "");
 ---
 
 <Layout title="Home">
@@ -38,23 +52,57 @@ const settings = await getSiteSettings();
         <PortableText value={entry?.data.body} />
       </Prose>
     </InfoBox>
-    <!-- <div class="mx-4">
-      <div
-        class="w-full sm:mb-4 mt-2 sm:mt-0 flex flex-col gap-1 sm:mx-auto bg-gray-100 rounded-md sm:row-start-1 col-start-1 p-4 md:p-6"
-      >
-        <h2 class="text-xl md:text-2xl lg:text-3xl">Recent Posts...</h2>
-      </div>
-      <div class="flex flex-wrap gap-2 mt-2">
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-        <div class="bg-red-500 rounded-md aspect-square flex-1 min-w-64"></div>
-      </div>
-    </div> -->
+    {latestProject && (
+      <section class="mx-4 mt-10" aria-labelledby="latest-project">
+        <h2 id="latest-project" class="mb-4 text-center text-2xl md:text-3xl">Latest project</h2>
+        <article
+          class:list={["grid overflow-hidden rounded-md bg-gray-100", latestProject.data.banner && "md:grid-cols-2"]}
+          {...latestProject.edit}
+        >
+          {latestProject.data.banner && (
+            <a href={`/${latestProject.id}`} class="aspect-video block overflow-hidden md:aspect-auto">
+              <Image
+                image={latestProject.data.banner}
+                alt={latestProject.data.banner.alt ?? latestProject.data.title}
+                class="w-full h-full! object-cover"
+                loading="lazy"
+              />
+            </a>
+          )}
+          <div class="flex flex-col items-start justify-center px-6 py-5 md:p-8">
+            <h3 class="text-2xl md:text-3xl">{latestProject.data.title}</h3>
+            {introduction && (
+              <div class="prose sm:prose-lg mt-3">
+                <PortableText value={[introduction]} />
+              </div>
+            )}
+            <a
+              class="mt-5 rounded-md bg-black px-4 py-2 text-white text-lg"
+              href={`/${latestProject.id}`}
+            >Read about the project</a>
+          </div>
+        </article>
+      </section>
+    )}
+
+    {instagram && (
+      <section class="mx-4 mt-10" aria-label="Instagram">
+        <a
+          href={`https://www.instagram.com/${encodeURIComponent(instagram)}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-4 rounded-md bg-[#006838] px-5 py-6 text-white transition-colors hover:bg-[#00532d] sm:gap-6 sm:p-8"
+        >
+          <span class="flex shrink-0 items-center justify-center rounded-full bg-white p-2 sm:p-3">
+            <img src="/instagram.svg" alt="" width="64" height="64" class="h-12 w-12 sm:h-16 sm:w-16" />
+          </span>
+          <div class="flex-1">
+            <h2 class="text-2xl md:text-3xl">Follow us on Instagram</h2>
+            <p class="mt-1 text-lg text-white/90">@{instagram}</p>
+          </div>
+          <span aria-hidden="true" class="text-3xl">↗</span>
+        </a>
+      </section>
+    )}
   </main>
 </Layout>
-
-<style></style>
